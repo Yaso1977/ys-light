@@ -1,0 +1,162 @@
+/* Y.S Programs & Apps — light mirror theme (yaso1977.eu.org only).
+   Loaded after assets/style.css. The github.io original stays dark on purpose,
+   so the two addresses can be told apart at a glance. */
+
+:root {
+  --bg: #f6f8fd;
+  --bg-top: #e9effb;
+  --bg-mid: #eff3fb;
+  --card: #ffffff;
+  --card-2: #f3f6fc;
+  --line: rgba(15, 23, 42, .10);
+  --line-2: rgba(15, 23, 42, .18);
+  --text: #0f172a;
+  --muted: #55637b;
+  --accent: #6d4bf6;
+  --accent-2: #6d4bf6;
+}
+
+html { background: var(--bg); }
+
+body {
+  background:
+    linear-gradient(180deg,
+      var(--bg-top) 0px,
+      #eef2fb 560px,
+      #f2f5fc 1300px,
+      #f6f8fd 2400px,
+      #f6f8fd 3800px,
+      var(--bg) 100%);
+  color: var(--text);
+}
+
+body::before {
+  background:
+    radial-gradient(1100px 620px at 50% -16%, rgba(124, 92, 255, .14), transparent 66%),
+    radial-gradient(900px 520px at 88% -8%, rgba(56, 189, 248, .12), transparent 62%),
+    radial-gradient(720px 440px at 6% 2%, rgba(124, 92, 255, .08), transparent 62%);
+}
+
+/* header */
+.site-head { background: rgba(255, 255, 255, .82); }
+.brand-latin { color: #33415c; }
+.brand-ar { color: #0f172a; }
+
+/* buttons */
+.btn-ghost { background: rgba(15, 23, 42, .04); }
+.btn-ghost:hover { background: rgba(15, 23, 42, .08); }
+
+/* hero */
+.hero-facts {
+  background: #ffffff;
+  box-shadow: 0 18px 40px -30px rgba(15, 23, 42, .45);
+}
+.hl {
+  background: linear-gradient(120deg, #7c5cff, #5b3ef0 55%, #0ea5e9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* chips */
+.chip { background: rgba(15, 23, 42, .05); }
+.chip.is-on {
+  color: #4c1d95;
+  background: rgba(124, 92, 255, .16);
+  border-color: rgba(124, 92, 255, .45);
+}
+
+/* cards */
+.card {
+  background: linear-gradient(180deg, #ffffff, #f7f9fe);
+  box-shadow: 0 22px 46px -34px rgba(15, 23, 42, .55), inset 0 1px 0 #fff;
+}
+.os-pill {
+  color: #0369a1;
+  background: rgba(56, 189, 248, .14);
+  border-color: rgba(56, 189, 248, .32);
+}
+.os-pill.win {
+  color: #4c1d95;
+  background: rgba(124, 92, 255, .12);
+  border-color: rgba(124, 92, 255, .30);
+}
+
+/* app previews keep their own dark screens: they show the apps themselves */
+.shot { background: #0a1220; }
+
+/* per-card notes */
+.trial { color: #475569; }
+.say p { color: #33415c; }
+.how summary { color: #33415c; }
+.how li { color: #475569; }
+.how li::before { background: rgba(15, 23, 42, .30); }
+
+/* install section */
+.step-card {
+  background: #ffffff;
+  box-shadow: 0 18px 40px -32px rgba(15, 23, 42, .5);
+}
+.step-card h3 span {
+  color: #0369a1;
+  background: rgba(56, 189, 248, .14);
+  border-color: rgba(56, 189, 248, .30);
+}
+.step-card h3 span.win {
+  color: #4c1d95;
+  background: rgba(124, 92, 255, .12);
+  border-color: rgba(124, 92, 255, .30);
+}
+.step-card li { color: #33415c; }
+.step-card li b {
+  color: #ffffff;
+  background: linear-gradient(180deg, #8f6fff, #6d4bf6);
+  border-color: transparent;
+}
+.note {
+  color: #6b4b00;
+  background: rgba(251, 191, 36, .16);
+  border-color: rgba(251, 191, 36, .45);
+}
+
+/* screenshot gallery */
+.gal {
+  background: #ffffff;
+  box-shadow: 0 18px 40px -32px rgba(15, 23, 42, .45);
+}
+.gal-head > span:first-child { color: #33415c; }
+.shots.gallery figcaption { color: #64748b; }
+.shots.gallery figcaption b { color: #1f2a3d; }
+
+/* activation section */
+.act-card {
+  background: linear-gradient(180deg, rgba(124, 92, 255, .07), rgba(124, 92, 255, .02));
+  border-color: rgba(124, 92, 255, .22);
+}
+.act-steps li { color: #33415c; }
+.act-steps b {
+  color: #ffffff;
+  background: linear-gradient(180deg, #8f6fff, #6d4bf6);
+  border-color: transparent;
+}
+.act-label { color: #33415c; }
+.act-fine { color: #64748b; }
+.btn-wa {
+  color: #075e2b;
+  background: rgba(37, 211, 102, .16);
+  border-color: rgba(37, 211, 102, .50);
+}
+.btn-wa:hover { background: rgba(37, 211, 102, .24); }
+
+/* footer */
+.qr-block {
+  background: #ffffff;
+  box-shadow: 0 18px 40px -34px rgba(15, 23, 42, .45);
+}
+.qr-text b { color: #0f172a; }
+.foot-lockup strong { color: #1f2a3d; }
+.foot-lockup span { color: #0f172a; }
+.foot-copy { color: #64748b; }
+
+/* the "قريبًا" label carries an inline colour meant for the dark page */
+[style*="9fb0c9"] { color: #55637b !important; }
