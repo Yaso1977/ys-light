@@ -1,0 +1,71 @@
+name: Mirror the apps page in a light theme
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 2 * * *"
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repo
+        uses: actions/checkout@v4
+
+      - name: Fetch the source site
+        run: |
+          curl -sSL -o src.tar.gz https://codeload.github.com/Yaso1977/Yaso1977.github.io/tar.gz/refs/heads/main
+          mkdir -p site
+          tar -xzf src.tar.gz -C site --strip-components=1
+          ls site
+
+      - name: Apply the light theme
+        run: |
+          cp theme/theme-light.css site/assets/theme-light.css
+          python3 - <<'PY'
+          import pathlib
+
+          index = pathlib.Path("site/index.html")
+          html = index.read_text(encoding="utf-8")
+          link = '<link rel="stylesheet" href="assets/style.css">'
+          if "assets/theme-light.css" not in html:
+              html = html.replace(link, link + '\n<link rel="stylesheet" href="assets/theme-light.css">', 1)
+          html = html.replace('<meta name="theme-color" content="#070b14">',
+                              '<meta name="theme-color" content="#f6f8fd">')
+          html = html.replace("color:#9fb0c9", "color:#55637b")
+          index.write_text(html, encoding="utf-8")
+
+          for name in ("site/robots.txt", "site/sitemap.xml"):
+              p = pathlib.Path(name)
+              if p.exists():
+                  p.write_text(p.read_text(encoding="utf-8").replace(
+                      "https://yaso1977.github.io/", "https://yaso1977.eu.org/"), encoding="utf-8")
+          PY
+          grep -c theme-light site/index.html
+
+      - name: Upload the page
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
